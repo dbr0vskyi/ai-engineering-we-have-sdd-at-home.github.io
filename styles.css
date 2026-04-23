@@ -1,0 +1,395 @@
+/* Presentation: We Have SDD at Home
+ * Theme: EPAM Brand (Dark Mode) — based on EPAM Elements brand guidelines
+ *
+ * IMPORTANT: All font sizes use pt (points) for predictable sizing.
+ * Base text is intentionally small (16pt) to fit content-heavy slides.
+ * Use .text-lg, .text-xl, etc. classes when slides have less content.
+ */
+
+/* ===========================================
+   LOCAL FONTS — Museo Sans (EPAM primary)
+   =========================================== */
+
+@font-face {
+  font-family: "Museo Sans";
+  src: url("assets/fonts/Museo_Sans/exljbris - MuseoSans-300.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Museo Sans";
+  src: url("assets/fonts/Museo_Sans/exljbris - MuseoSans-300Italic.otf") format("opentype");
+  font-weight: 300;
+  font-style: italic;
+}
+@font-face {
+  font-family: "Museo Sans";
+  src: url("assets/fonts/Museo_Sans/exljbris - MuseoSans-500.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Museo Sans";
+  src: url("assets/fonts/Museo_Sans/exljbris - MuseoSans-500Italic.otf") format("opentype");
+  font-weight: 500;
+  font-style: italic;
+}
+@font-face {
+  font-family: "Museo Sans";
+  src: url("assets/fonts/Museo_Sans/exljbris - MuseoSans-700.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Museo Sans";
+  src: url("assets/fonts/Museo_Sans/exljbris - MuseoSans-900.otf") format("opentype");
+  font-weight: 900;
+  font-style: normal;
+}
+
+/* ===========================================
+   CSS VARIABLES — EPAM Brand Tokens
+   =========================================== */
+:root {
+  /* EPAM core palette */
+  --epam-black:        #060606;
+  --epam-near-black:   #1b1b1b;
+  --epam-dark-gray:    #231f20;
+  --epam-gray:         #737373;
+  --epam-light-gray:   #bbbbbb;
+  --epam-near-white:   #eeeeee;
+  --epam-white:        #ffffff;
+  --epam-blue:         #008ace;
+  --epam-light-blue:   #76cdd8;
+  --epam-cyan:         #00f6ff;
+  --epam-mint:         #00fff0;
+  --epam-purple:       #b896ff;
+
+  /* EPAM signature gradients */
+  --epam-gradient:      linear-gradient(113deg, #00fff0 -20%, #00f6ff 36%, #b896ff 94%);
+  --epam-gradient-text: linear-gradient(to left, #b896ff 0%, #00f6ff 50%, #00fff0 100%);
+
+  /* Slide backgrounds */
+  --background-color:      var(--epam-near-black);   /* #1b1b1b */
+  --section-divider-bg:    var(--epam-black);         /* #060606 */
+
+  /* Typography */
+  --heading-font: "Museo Sans", "Source Sans Pro", arial, helvetica, sans-serif;
+  --body-font:    "Museo Sans", "Source Sans Pro", arial, helvetica, sans-serif;
+  --base-font-size: 32px;   /* Only px value — sets reveal.js base */
+  --text-size:    16pt;
+  --h1-size:      48pt;
+  --h2-size:      32pt;
+  --h3-size:      22pt;
+  --footnote-size: 11pt;
+
+  /* Semantic color aliases */
+  --primary-color:   var(--epam-cyan);        /* #00f6ff — main accent */
+  --secondary-color: var(--epam-purple);      /* #b896ff — gradient end */
+  --text-color:      var(--epam-white);       /* #ffffff */
+  --muted-color:     var(--epam-gray);        /* #737373 */
+  --line-color:      #2e2e2e;                 /* subtle dividers */
+
+  /* Layout */
+  --slide-padding:     60px;
+  --slide-padding-top: 40px;
+  --content-gap:       30px;
+
+  /* EPAM uses sharp / rectangular corners — no radius */
+  --box-radius: 0px;
+}
+
+/* ===========================================
+   BASE STYLES — Override reveal.js defaults
+   =========================================== */
+
+.reveal {
+  font-family: var(--body-font);
+  font-size: var(--base-font-size);
+}
+
+/* Restore bold after reset.css strips it with font: inherit */
+.reveal strong,
+.reveal b {
+  font-weight: 700;
+}
+
+/* Apply EPAM dark background */
+.reveal-viewport {
+  background-color: var(--background-color);
+}
+
+/* Section divider deep-black background via data-state */
+.reveal-viewport.is-section-divider .slide-background.present {
+  background-color: var(--section-divider-bg) !important;
+}
+
+/* Headings — Museo Sans with EPAM letter-spacing conventions */
+.reveal h1,
+.reveal h2,
+.reveal h3,
+.reveal h4,
+.reveal h5,
+.reveal h6 {
+  font-family: var(--heading-font);
+  text-transform: none;
+  color: var(--text-color);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.reveal h1 { font-size: var(--h1-size); font-weight: 300; letter-spacing: 0.02em; }
+.reveal h2 { font-size: var(--h2-size); font-weight: 900; letter-spacing: 0.04em; margin-bottom: 0; }
+.reveal h3 { font-size: var(--h3-size); font-weight: 900; letter-spacing: 0.05em; }
+
+.reveal p,
+.reveal li,
+.reveal td,
+.reveal th,
+.reveal blockquote {
+  font-size: var(--text-size);
+  color: var(--text-color);
+  line-height: 1.5;
+}
+
+/* ===========================================
+   LISTS
+   =========================================== */
+
+.reveal ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 15px 0;
+}
+
+.reveal ul li {
+  position: relative;
+  padding-left: 25px;
+  margin-bottom: 10px;
+}
+
+/* Cyan square bullet — echoes EPAM's rectangular/geometric design language */
+.reveal ul li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 7px;
+  height: 7px;
+  background: var(--primary-color);  /* #00f6ff */
+  border-radius: 0;                  /* sharp corner */
+}
+
+.reveal ul ul li::before {
+  background: var(--muted-color);
+  width: 5px;
+  height: 5px;
+}
+
+/* Prevent double-sizing for nested elements */
+.reveal blockquote p {
+  font-size: inherit;
+}
+
+/* ===========================================
+   SLIDE LAYOUT
+   =========================================== */
+
+.reveal .slides section {
+  height: 100%;
+  display: flex !important;
+  flex-direction: column !important;
+  padding: var(--slide-padding-top) var(--slide-padding) var(--slide-padding) var(--slide-padding) !important;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+/* Vertical stack wrapper — no padding, just pass through */
+.reveal .slides section.stack {
+  padding: 0 !important;
+}
+
+/* Content area — fills remaining space */
+.reveal .slides section > .content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-top: var(--content-gap);
+  text-align: left;
+}
+
+/* Footnotes at bottom */
+.reveal .slides section > .footnote {
+  position: absolute;
+  bottom: 15px;
+  left: var(--slide-padding);
+  right: var(--slide-padding);
+  font-size: var(--footnote-size);
+  color: var(--muted-color);
+}
+
+/* ===========================================
+   SECTION DIVIDERS — Centered title slides
+   =========================================== */
+
+.reveal .slides section.section-divider {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+  text-align: center;
+}
+
+.reveal .slides section.section-divider h1 {
+  font-size: 56pt;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+.reveal .slides section.section-divider p {
+  font-size: 20pt;
+  color: var(--muted-color);
+}
+
+/* ===========================================
+   TEXT SIZE UTILITIES
+
+   Base text is 16pt — use these to scale UP when
+   slides have less content and you want to fill space.
+   =========================================== */
+
+.text-lg  { font-size: 18pt !important; }
+.text-xl  { font-size: 20pt !important; }
+.text-2xl { font-size: 24pt !important; }
+.text-3xl { font-size: 28pt !important; }
+.text-4xl { font-size: 32pt !important; }
+
+/* Text utilities */
+.text-muted     { color: var(--muted-color) !important; }
+.text-center    { text-align: center !important; }
+.text-uppercase { text-transform: uppercase; letter-spacing: 0.12em; }
+.font-light     { font-weight: 300; }
+.font-bold      { font-weight: 700; }
+.font-black     { font-weight: 900; }
+
+/* EPAM gradient text — use on headings or callout words */
+.epam-gradient-text {
+  background: var(--epam-gradient-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* EPAM label — uppercase category/section identifiers */
+.epam-label {
+  font-family: var(--heading-font);
+  font-weight: 900;
+  font-size: 11pt;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--epam-cyan);
+}
+
+/* ===========================================
+   BLOCKQUOTES
+   =========================================== */
+
+.reveal blockquote {
+  border-left: 3px solid var(--primary-color);
+  padding-left: 20px;
+  margin: 20px 0;
+  font-style: italic;
+  background: none;
+  box-shadow: none;
+  width: 100%;
+  max-width: none;
+}
+
+.reveal blockquote cite {
+  display: block;
+  margin-top: 10px;
+  font-style: normal;
+  color: var(--muted-color);
+}
+
+/* ===========================================
+   DECORATIVE ELEMENTS
+   =========================================== */
+
+/* Top gradient bar — EPAM signature cyan→purple */
+.reveal .slides section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--epam-gradient);
+}
+
+/* ===========================================
+   OPTIONAL: TITLE WITH UNDERLINE
+   =========================================== */
+
+/*
+.reveal .slides section > h1,
+.reveal .slides section > h2 {
+  flex-shrink: 0;
+  margin: 0;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--line-color);
+}
+*/
+
+/* ─── EPAM logo overlay ───────────────────────────────────────────────────── */
+.epam-logo-overlay {
+  position: fixed;
+  bottom: 22px;
+  left: 28px;
+  z-index: 9999;
+  opacity: 0.85;
+  pointer-events: none;
+}
+.epam-logo-overlay img {
+  width: 72px;
+  height: auto;
+  display: block;
+}
+@media print {
+  .epam-logo-overlay { display: none; }
+}
+
+/* ─── Slide timer ─────────────────────────────────────────────────────────── */
+#slide-timer {
+  position: fixed;
+  top: 1rem;
+  right: 1.25rem;
+  font-family: 'Museo Sans', 'Source Sans Pro', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--epam-gray);
+  background: rgba(27, 27, 27, 0.72);
+  padding: 3px 9px;
+  border-radius: 4px;
+  letter-spacing: 0.06em;
+  z-index: 1000;
+  pointer-events: none;
+  min-width: 3.2em;
+  text-align: center;
+  transition: color 0.3s ease;
+}
+#slide-timer.warning { color: #f5a623; }
+#slide-timer.danger  { color: #e05252; }
+
+@media print {
+  #slide-timer { display: none; }
+}
+
+/* ===========================================
+   SLIDE-SPECIFIC OVERRIDES — viewport fixes
+   =========================================== */
+
+/* #guardrails-capstone — lane diagram needs overflow visible for labels */
+#guardrails-capstone .content { overflow: visible; }

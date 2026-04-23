@@ -1,0 +1,202 @@
+<svg viewBox="0 0 1450 390" width="1450" height="390" xmlns="http://www.w3.org/2000/svg"
+     font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+
+  <defs>
+    <!--
+      Main-flow arrow: userSpaceOnUse → size is absolute, not tied to stroke-width.
+      markerWidth=15, markerHeight=12, scale=1.5/1.2
+      refX=8 → attach point at 8*1.5=12px from marker origin along x
+      tip extends (10-8)*1.5=3px past x2 → set x2 = target_x − 3
+      Back of arrowhead = x2 − 8*1.5 = x2 − 12 → visible shaft = (x2−x1) − 12
+      With 50px gap: visible shaft ≈ 47−12 = 35px; arrowhead 15px → ratio 2.3:1 ✓
+    -->
+    <marker id="ah-lg" viewBox="0 0 10 10" markerWidth="15" markerHeight="12"
+            refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 0,0 L 10,5 L 0,10 Z" fill="#00f6ff"/>
+    </marker>
+    <!-- Fail-loop arrowhead — red, small -->
+    <marker id="ah-fail" viewBox="0 0 10 10" markerWidth="6" markerHeight="6"
+            refX="8" refY="5" orient="auto">
+      <path d="M 0,1 L 9,5 L 0,9 Z" fill="#e06060"/>
+    </marker>
+  </defs>
+
+
+
+  <!-- ══════════════════════════════════════════════════════
+       FAIL LOOPS  (drawn first so boxes render on top)
+       Gate tops at y=215 (center 265 − half-h 50)
+       Gate1 fail: (790,215) → y=90 → x=292 → y=183
+       Gate2 fail: (1235,215) → y=70 → x=302 → y=183
+       ARCHITECT box top = y=185; loops terminate 2px above it
+       ══════════════════════════════════════════════════════ -->
+
+  <!-- Gate2 fail — outer arc (higher) -->
+  <path d="M 1235,215 V 70 H 302 V 183"
+        fill="none" stroke="#e06060" stroke-width="1.5"
+        stroke-dasharray="5,3" marker-end="url(#ah-fail)"/>
+
+  <!-- Gate1 fail — inner arc (lower) -->
+  <path d="M 790,215 V 90 H 292 V 183"
+        fill="none" stroke="#e06060" stroke-width="1.5"
+        stroke-dasharray="5,3" marker-end="url(#ah-fail)"/>
+
+  <!-- fix cycle note — above both loop horizontals -->
+  <text x="1010" y="52" text-anchor="middle" font-size="9" fill="#cc6666"
+        font-style="italic">fix cycle: Architect adjusts plan · Coder re-implements · gate reruns until green</text>
+
+  <!-- fail labels near each gate's upward exit -->
+  <text x="798" y="212" font-size="9" font-weight="700" fill="#e06060">fail</text>
+  <text x="1243" y="212" font-size="9" font-weight="700" fill="#e06060">fail</text>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       ENTRY  /sdd-start  (left pill, center y=265)
+       Pill right edge: x=130 — 50px gap to ARCH left at x=180
+       ══════════════════════════════════════════════════════ -->
+  <rect x="10" y="248" width="120" height="34" rx="17"
+        fill="#0a1818" stroke="#00f6ff" stroke-width="1.5"/>
+  <text x="70" y="262" text-anchor="middle"
+        font-family="'SFMono-Regular', Menlo, 'Courier New', monospace"
+        font-size="11" font-weight="700" fill="#00f6ff">/sdd-start</text>
+  <text x="70" y="275" text-anchor="middle"
+        font-size="8.5" fill="#aaaaaa">Research Check</text>
+
+  <!-- /sdd-start ──► ARCHITECT  (x2 = 180−3 = 177, shaft visible ≈ 35px) -->
+  <line x1="130" y1="265" x2="177" y2="265"
+        stroke="#00f6ff" stroke-width="3" marker-end="url(#ah-lg)"/>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       ARCHITECT   x=180  w=225  center_x=292
+       top=185  height=160  bottom=345
+       ══════════════════════════════════════════════════════ -->
+  <rect x="180" y="185" width="225" height="160" rx="2" fill="#141414"/>
+  <rect x="180" y="185" width="4"   height="160" rx="1" fill="#00f6ff"/>
+
+  <text x="194" y="201" font-size="8.5" font-weight="700" fill="#888888" letter-spacing="2">ARCHITECT</text>
+  <text x="194" y="215" font-size="10.5" font-weight="700" fill="#00f6ff">Understands · Designs</text>
+  <text x="194" y="228" font-size="9.5" fill="#888888" font-style="italic">Never writes application code</text>
+
+  <circle cx="198" cy="242" r="2.2" fill="#666666"/>
+  <text x="207" y="246" font-size="10.5" fill="#bbbbbb">Research files</text>
+
+  <circle cx="198" cy="258" r="2.2" fill="#666666"/>
+  <text x="207" y="262" font-size="10.5" fill="#bbbbbb">ADRs — lock decisions early</text>
+
+  <circle cx="198" cy="274" r="2.2" fill="#666666"/>
+  <text x="207" y="278" font-size="10.5" fill="#bbbbbb">Specs — WHAT, not HOW</text>
+
+  <circle cx="198" cy="290" r="2.2" fill="#666666"/>
+  <text x="207" y="294" font-size="10.5" fill="#bbbbbb">Section 0 handoff</text>
+
+  <!-- ARCHITECT ──► PLANNER  (ARCH right=405, gap 50, PLAN left=455, x2=452) -->
+  <line x1="405" y1="265" x2="452" y2="265"
+        stroke="#00f6ff" stroke-width="3" marker-end="url(#ah-lg)"/>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       PLANNER   x=455  w=225  center_x=567
+       top=185  height=160  bottom=345
+       ══════════════════════════════════════════════════════ -->
+  <rect x="455" y="185" width="225" height="160" rx="2" fill="#141414"/>
+  <rect x="455" y="185" width="4"   height="160" rx="1" fill="#76cdd8"/>
+
+  <text x="469" y="201" font-size="8.5" font-weight="700" fill="#888888" letter-spacing="2">PLANNER</text>
+  <text x="469" y="215" font-size="10.5" font-weight="700" fill="#76cdd8">Plans · Decomposes</text>
+  <text x="469" y="228" font-size="9.5" fill="#888888" font-style="italic">Never writes application code</text>
+
+  <circle cx="473" cy="242" r="2.2" fill="#666666"/>
+  <text x="482" y="246" font-size="10.5" fill="#bbbbbb">Phased task table</text>
+
+  <circle cx="473" cy="258" r="2.2" fill="#666666"/>
+  <text x="482" y="262" font-size="10.5" fill="#bbbbbb">Dependency mapping</text>
+
+  <circle cx="473" cy="274" r="2.2" fill="#666666"/>
+  <text x="482" y="278" font-size="10.5" fill="#bbbbbb">Verification commands</text>
+
+  <circle cx="473" cy="290" r="2.2" fill="#666666"/>
+  <text x="482" y="294" font-size="10.5" fill="#bbbbbb">Starts from Section 0</text>
+
+  <!-- PLANNER ──► Gate1  (PLAN right=680, gap 50, Gate1 left=730, x2=727) -->
+  <line x1="680" y1="265" x2="727" y2="265"
+        stroke="#00f6ff" stroke-width="3" marker-end="url(#ah-lg)"/>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       GATE 1  /sdd-review-plan
+       Center (790, 265)  half-w=60  half-h=50
+       Points: 730,265  790,215  850,265  790,315
+       ══════════════════════════════════════════════════════ -->
+  <polygon points="730,265 790,215 850,265 790,315"
+           fill="#0a1818" stroke="#00f6ff" stroke-width="1.5"/>
+  <text x="790" y="261" text-anchor="middle"
+        font-family="'SFMono-Regular', Menlo, 'Courier New', monospace"
+        font-size="8.5" font-weight="700" fill="#00f6ff">/sdd-review-plan</text>
+  <text x="790" y="274" text-anchor="middle"
+        font-size="8.5" fill="#888888">plan ↔ specs?</text>
+
+  <!-- Gate1 pass ──► CODER  (Gate1 right=850, gap 50, CODER left=900, x2=897) -->
+  <!-- "pass" label sits over the visible shaft (x≈850–885), clear of arrowhead -->
+  <line x1="850" y1="265" x2="897" y2="265"
+        stroke="#00f6ff" stroke-width="3" marker-end="url(#ah-lg)"/>
+  <text x="868" y="257" text-anchor="middle" font-size="9" font-weight="700" fill="#4a8a4a">pass</text>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       CODER   x=900  w=225  center_x=1012
+       top=185  height=160  bottom=345
+       ══════════════════════════════════════════════════════ -->
+  <rect x="900" y="185" width="225" height="160" rx="2" fill="#141414"/>
+  <rect x="900" y="185" width="4"   height="160" rx="1" fill="#b896ff"/>
+
+  <text x="914" y="201" font-size="8.5" font-weight="700" fill="#888888" letter-spacing="2">CODER</text>
+  <text x="914" y="215" font-size="10.5" font-weight="700" fill="#b896ff">Builds · Tests</text>
+  <text x="914" y="228" font-size="9.5" fill="#888888" font-style="italic">Never designs or plans</text>
+
+  <circle cx="918" cy="242" r="2.2" fill="#666666"/>
+  <text x="927" y="246" font-size="10.5" fill="#bbbbbb">TDD — Red → Green → Refactor</text>
+
+  <circle cx="918" cy="258" r="2.2" fill="#666666"/>
+  <text x="927" y="262" font-size="10.5" fill="#bbbbbb">Literal plan translation</text>
+
+  <circle cx="918" cy="274" r="2.2" fill="#666666"/>
+  <text x="927" y="278" font-size="10.5" fill="#bbbbbb">No improvisation</text>
+
+  <circle cx="918" cy="290" r="2.2" fill="#666666"/>
+  <text x="927" y="294" font-size="10.5" fill="#bbbbbb">Fresh session per phase</text>
+
+  <!-- CODER ──► Gate2  (CODER right=1125, gap 50, Gate2 left=1175, x2=1172) -->
+  <line x1="1125" y1="265" x2="1172" y2="265"
+        stroke="#00f6ff" stroke-width="3" marker-end="url(#ah-lg)"/>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       GATE 2  /sdd-review-impl
+       Center (1235, 265)  half-w=60  half-h=50
+       Points: 1175,265  1235,215  1295,265  1235,315
+       ══════════════════════════════════════════════════════ -->
+  <polygon points="1175,265 1235,215 1295,265 1235,315"
+           fill="#0a1818" stroke="#00f6ff" stroke-width="1.5"/>
+  <text x="1235" y="261" text-anchor="middle"
+        font-family="'SFMono-Regular', Menlo, 'Courier New', monospace"
+        font-size="8.5" font-weight="700" fill="#00f6ff">/sdd-review-impl</text>
+  <text x="1235" y="274" text-anchor="middle"
+        font-size="8.5" fill="#888888">impl ↔ specs?</text>
+
+  <!-- Gate2 pass ──► Done  (Gate2 right=1295, gap 50, Done left=1345, x2=1342) -->
+  <!-- "pass" label sits over the visible shaft (x≈1295–1330), clear of arrowhead -->
+  <line x1="1295" y1="265" x2="1342" y2="265"
+        stroke="#00f6ff" stroke-width="3" marker-end="url(#ah-lg)"/>
+  <text x="1313" y="257" text-anchor="middle" font-size="9" font-weight="700" fill="#4a8a4a">pass</text>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       DONE  (far right pill, center y=265)
+       ══════════════════════════════════════════════════════ -->
+  <rect x="1345" y="248" width="100" height="34" rx="17"
+        fill="#0a1a0a" stroke="#4a8a4a" stroke-width="1.5"/>
+  <text x="1395" y="270" text-anchor="middle"
+        font-size="14" font-weight="700" fill="#4a8a4a">✓  Done</text>
+
+</svg>

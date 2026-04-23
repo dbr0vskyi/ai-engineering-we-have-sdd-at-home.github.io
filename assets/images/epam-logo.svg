@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="EPAM">
+  <!--
+    EPAM wordmark placeholder — replace with official logo asset if available.
+    Drop the official file at assets/images/epam-logo.svg to override this version.
+  -->
+  <text
+    x="0" y="19"
+    font-family="'Museo Sans','Source Sans Pro',Arial,Helvetica,sans-serif"
+    font-weight="900"
+    font-size="22"
+    letter-spacing="3"
+    fill="#ffffff"
+  >EPAM</text>
+</svg>
